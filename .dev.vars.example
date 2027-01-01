@@ -1,0 +1,6 @@
+# Copia este archivo como .dev.vars solo si haces desarrollo local.
+# No subas .dev.vars real a GitHub.
+REALTIME_SFU_APP_ID=REEMPLAZAR
+REALTIME_SFU_APP_SECRET=REEMPLAZAR
+TURN_KEY_ID=REEMPLAZAR
+TURN_KEY_API_TOKEN=REEMPLAZAR
