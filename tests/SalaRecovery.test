@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { SalaRecovery } from "../src/SalaRecovery.js";
+
+test("una generación siempre aumenta", () => {
+  assert.equal(SalaRecovery.nextGeneration(0), 1);
+  assert.equal(SalaRecovery.nextGeneration(4), 5);
+});
+
+test("rechaza una generación antigua", () => {
+  assert.throws(
+    () => SalaRecovery.assertGeneration(3, 2),
+    (error) => error.code === "stale_generation" && error.status === 409
+  );
+});
+
+test("serializa las operaciones de una misma sesión", async () => {
+  const queue = new SalaRecovery();
+  const order = [];
+  const first = queue.run("publisher-1", async () => {
+    order.push("first-start");
+    await new Promise((resolve) => setTimeout(resolve, 15));
+    order.push("first-end");
+  });
+  const second = queue.run("publisher-1", async () => {
+    order.push("second-start");
+    order.push("second-end");
+  });
+  await Promise.all([first, second]);
+  assert.deepEqual(order, ["first-start", "first-end", "second-start", "second-end"]);
+});
+
+test("sesiones distintas pueden avanzar independientemente", async () => {
+  const queue = new SalaRecovery();
+  const order = [];
+  await Promise.all([
+    queue.run("publisher", async () => { await new Promise((r) => setTimeout(r, 10)); order.push("publisher"); }),
+    queue.run("subscriber", async () => { order.push("subscriber"); })
+  ]);
+  assert.ok(order.indexOf("subscriber") < order.indexOf("publisher"));
+});
