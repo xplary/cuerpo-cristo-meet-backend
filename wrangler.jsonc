@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cuerpo-cristo-meet-backend",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "keep_vars": true,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOMS",
+        "class_name": "SalaDurableObject"
+      }
+    ]
+  },
+  "exports": {
+    "SalaDurableObject": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://TU-USUARIO.github.io,https://TU-DOMINIO-PROPIO"
+  }
+}
