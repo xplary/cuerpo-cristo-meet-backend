@@ -1,4 +1,3 @@
-
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cuerpo-cristo-meet-backend",
@@ -20,10 +19,11 @@
   "exports": {
     "SalaDurableObject": {
       "type": "durable-object",
+      "state": "created",
       "storage": "sqlite"
     }
   },
   "vars": {
-    "ALLOWED_ORIGINS": "https://TU-USUARIO.github.io,https://TU-DOMINIO-PROPIO"
+    "ALLOWED_ORIGINS": "https://xplary.github.io"
   }
 }
